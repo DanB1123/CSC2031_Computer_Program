@@ -1,4 +1,6 @@
 import traceback
+from math import trunc
+
 from flask import request, render_template, redirect, url_for, session, Blueprint, flash, abort
 from sqlalchemy import text
 from app import db
@@ -37,7 +39,12 @@ def dashboard():
 @main.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
+        email_check = ["@"]
+        email_address_check = [".com", ".co.uk", ".ac.uk", ".org.uk"]
         username = request.form['username']
+        if not (any(x in username for x in email_check) and any(y in username for y in email_address_check)):
+            flash("Username must be an email address")
+            return render_template('register.html')
         password = request.form['password']
         bio = request.form['bio']
         role = request.form.get('role', 'user')
