@@ -3,19 +3,31 @@
 {% block content %}
 <h1>Register</h1>
 
-    <!-- Flash messages -->
 {% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-{% for category, message in messages %}
-<p class="text-danger">{{ message }}</p>
-{% endfor %}
-{% endif %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="text-{{ 'danger' if category == 'danger' else 'info' }}">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
 {% endwith %}
 
 <form method="POST" novalidate>
-  Username: <input type="text" name="username"><br>
-  Password: <input type="password" name="password"><br>
-  Biography: <input type="text" name="bio"><br>
-  <input type="submit" value="Register">
+  {{ csrf_token() }}
+  <div>
+    <label for="username">Email (username)</label><br>
+    <input id="username" type="email" name="username" required>
+  </div>
+  <div>
+    <label for="password">Password</label><br>
+    <input id="password" type="password" name="password" required>
+    <small>Password must be at least 10 characters, include an uppercase letter, a digit and a special character. Must not contain your email or be a blacklisted password.</small>
+  </div>
+  <div>
+    <label for="bio">Biography</label><br>
+    <input id="bio" type="text" name="bio" maxlength="500">
+  </div>
+  <div>
+    <input type="submit" value="Register">
+  </div>
 </form>
 {% endblock %}

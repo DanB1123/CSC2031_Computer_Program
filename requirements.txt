@@ -1,2 +1,8 @@
-flask
-flask-sqlalchemy
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+passlib[argon2]
+Flask-Session
+Flask-Limiter
+Flask-Talisman

@@ -3,19 +3,26 @@
 {% block content %}
 <h1>Login</h1>
 
-<!-- Flash messages -->
 {% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-{% for category, message in messages %}
-<p class="text-danger">{{ message }}</p>
-{% endfor %}
-{% endif %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="text-{{ 'danger' if category == 'danger' else 'info' }}">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
 {% endwith %}
 
 <form method="POST" novalidate>
-  Username: <input type="text" name="username"><br>
-  Password: <input type="password" name="password"><br>
-  <input type="submit" value="Login">
+  {{ csrf_token() }}
+  <div>
+    <label for="username">Email (username)</label><br>
+    <input id="username" type="email" name="username" required>
+  </div>
+  <div>
+    <label for="password">Password</label><br>
+    <input id="password" type="password" name="password" required>
+  </div>
+  <div>
+    <input type="submit" value="Login">
+  </div>
 </form>
 {% endblock %}
-
